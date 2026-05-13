@@ -3,16 +3,18 @@ export type Worker = {
   name: string;
   role: string;
   team: string;
-  avatar: string; // initials
+  avatar: string;
   status: "present" | "absent" | "leave";
 };
 
-export type Record = {
+export type PunchType = "IN" | "OUT" | "BREAK_IN" | "BREAK_OUT";
+
+export type AttendanceRecord = {
   id: string;
   empId: string;
   name: string;
-  punch: "IN" | "OUT" | "BREAK_IN" | "BREAK_OUT";
-  at: string; // ISO
+  punch: PunchType;
+  at: string;
   takenBy: string;
 };
 
@@ -27,7 +29,7 @@ export const workers: Worker[] = [
   { id: "W008", name: "Yusuf Demir",   role: "Engineer",        team: "Platform",  avatar: "YD", status: "absent"  },
 ];
 
-export const records: Record[] = [
+export const records: AttendanceRecord[] = [
   { id: "R1", empId: "W001", name: "Aiko Tanaka",   punch: "IN",        at: "2026-05-13T08:02:00Z", takenBy: "manager@acme.com" },
   { id: "R2", empId: "W002", name: "Marcus Reyes",  punch: "IN",        at: "2026-05-13T07:48:00Z", takenBy: "manager@acme.com" },
   { id: "R3", empId: "W004", name: "Diego Alvarez", punch: "IN",        at: "2026-05-13T08:11:00Z", takenBy: "manager@acme.com" },
@@ -37,9 +39,19 @@ export const records: Record[] = [
   { id: "R7", empId: "W007", name: "Sara Okafor",   punch: "IN",        at: "2026-05-13T08:20:00Z", takenBy: "admin@acme.com" },
 ];
 
-export const punchLabel: Record["punch"] extends infer P ? Record<string, string> : never = {
+export const punchLabel: Record<PunchType, string> = {
   IN: "Clock In",
   OUT: "Clock Out",
   BREAK_IN: "Back from Break",
   BREAK_OUT: "Start Break",
-} as never;
+};
+
+export const weekTrend = [
+  { day: "Mon", present: 6 },
+  { day: "Tue", present: 7 },
+  { day: "Wed", present: 5 },
+  { day: "Thu", present: 8 },
+  { day: "Fri", present: 6 },
+  { day: "Sat", present: 4 },
+  { day: "Sun", present: 3 },
+];
