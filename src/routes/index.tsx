@@ -124,7 +124,7 @@ function Dashboard() {
               </p>
               <Link
                 to="/attendance"
-                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-aurora px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow transition-transform duration-300 hover:-translate-y-0.5 hover:scale-105"
+                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-aurora px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow transition-transform duration-150 ease-out hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 active:scale-100"
               >
                 Open camera <ArrowRight className="h-4 w-4" />
               </Link>
