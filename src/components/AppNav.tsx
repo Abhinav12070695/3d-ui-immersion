@@ -29,7 +29,7 @@ export function AppNav() {
               <li key={to}>
                 <Link
                   to={to}
-                  className={`group relative flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-all duration-150 ease-out active:scale-[0.97] ${
+                  className={`group relative flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-all duration-75 ease-out active:scale-[0.97] ${
                     active
                       ? "bg-aurora text-primary-foreground shadow-glow"
                       : "text-muted-foreground hover:text-foreground hover:-translate-y-0.5"
