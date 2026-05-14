@@ -96,7 +96,7 @@ function AttendancePage() {
                   setConfirmed(false);
                   setPhase(phase === "idle" ? "scanning" : "idle");
                 }}
-                className="inline-flex items-center gap-2 rounded-xl bg-aurora px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow transition-transform duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-xl bg-aurora px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow transition-transform duration-75 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
               >
                 <Camera className="h-4 w-4" />
                 {phase === "idle" ? "Start scan" : "Reset"}
@@ -117,7 +117,7 @@ function AttendancePage() {
                   <button
                     key={p}
                     onClick={() => setPunch(p)}
-                    className={`relative rounded-xl border px-3 py-3 text-left text-sm transition-all duration-150 ease-out active:scale-[0.97] ${
+                    className={`relative rounded-xl border px-3 py-3 text-left text-sm transition-all duration-75 ease-out active:scale-[0.97] ${
                       active
                         ? "border-transparent bg-aurora text-primary-foreground shadow-glow -translate-y-0.5"
                         : "border-border bg-secondary/40 text-foreground hover:-translate-y-0.5"
@@ -133,7 +133,7 @@ function AttendancePage() {
             <button
               disabled={phase !== "match"}
               onClick={() => setConfirmed(true)}
-              className="mt-5 w-full rounded-xl bg-foreground px-4 py-3 text-sm font-semibold text-background transition-all duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0"
+              className="mt-5 w-full rounded-xl bg-foreground px-4 py-3 text-sm font-semibold text-background transition-all duration-75 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0"
             >
               {confirmed ? "✓ Recorded" : "Confirm attendance"}
             </button>
