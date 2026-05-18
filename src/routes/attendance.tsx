@@ -36,9 +36,9 @@ function AttendancePage() {
 
       <div className="grid flex-1 gap-4 lg:grid-cols-[1.2fr_1fr] min-h-0">
         {/* Camera card */}
-        <Tilt className="group" max={6}>
-          <div className="card-3d relative overflow-hidden p-6">
-            <div className="aspect-[4/3] w-full rounded-2xl bg-gradient-to-br from-secondary to-card">
+        <Tilt className="group h-full" max={6}>
+          <div className="card-3d relative flex h-full flex-col overflow-hidden p-4">
+            <div className="flex-1 w-full rounded-2xl bg-gradient-to-br from-secondary to-card min-h-0">
               <div className="relative grid h-full place-items-center overflow-hidden rounded-2xl border border-border">
                 {/* scan grid */}
                 <div
