@@ -83,7 +83,7 @@ function AttendancePage() {
                 ))}
               </div>
             </div>
-            <div className="mt-5 flex items-center justify-between gap-3">
+            <div className="mt-3 flex items-center justify-between gap-3">
               <div className="text-sm text-muted-foreground">
                 {phase === "idle" && "Position the worker's face inside the frame."}
                 {phase === "scanning" && "Identifying…"}
