@@ -11,8 +11,8 @@ const items = [
 export function AppNav() {
   const { pathname } = useLocation();
   return (
-    <header className="sticky top-0 z-50 px-4 pt-4">
-      <nav className="glass mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-3 shadow-3d">
+    <header className="z-50 px-4 pt-3 shrink-0">
+      <nav className="glass mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-2 shadow-3d">
         <Link to="/" className="flex items-center gap-2.5">
           <div className="relative grid h-9 w-9 place-items-center rounded-xl bg-aurora shadow-glow">
             <Sparkles className="h-4 w-4 text-primary-foreground" />

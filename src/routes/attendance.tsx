@@ -29,16 +29,16 @@ function AttendancePage() {
 
   return (
     <PageShell>
-      <header className="mb-8">
-        <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Capture</div>
-        <h1 className="mt-1 text-4xl font-semibold tracking-tight">Mark <span className="text-gradient">attendance</span></h1>
+      <header className="mb-3">
+        <div className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Capture</div>
+        <h1 className="mt-0.5 text-2xl font-semibold tracking-tight">Mark <span className="text-gradient">attendance</span></h1>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+      <div className="grid flex-1 gap-4 lg:grid-cols-[1.2fr_1fr] min-h-0">
         {/* Camera card */}
-        <Tilt className="group" max={6}>
-          <div className="card-3d relative overflow-hidden p-6">
-            <div className="aspect-[4/3] w-full rounded-2xl bg-gradient-to-br from-secondary to-card">
+        <Tilt className="group h-full" max={6}>
+          <div className="card-3d relative flex h-full flex-col overflow-hidden p-4">
+            <div className="flex-1 w-full rounded-2xl bg-gradient-to-br from-secondary to-card min-h-0">
               <div className="relative grid h-full place-items-center overflow-hidden rounded-2xl border border-border">
                 {/* scan grid */}
                 <div
@@ -83,7 +83,7 @@ function AttendancePage() {
                 ))}
               </div>
             </div>
-            <div className="mt-5 flex items-center justify-between gap-3">
+            <div className="mt-3 flex items-center justify-between gap-3">
               <div className="text-sm text-muted-foreground">
                 {phase === "idle" && "Position the worker's face inside the frame."}
                 {phase === "scanning" && "Identifying…"}
@@ -106,25 +106,25 @@ function AttendancePage() {
         </Tilt>
 
         {/* Punch panel */}
-        <Tilt className="group">
-          <div className="card-3d p-6">
-            <h3 className="text-lg font-semibold">Punch type</h3>
-            <p className="text-sm text-muted-foreground">Select the action, then confirm.</p>
-            <div className="mt-4 grid grid-cols-2 gap-2.5">
+        <Tilt className="group h-full">
+          <div className="card-3d flex h-full flex-col p-5">
+            <h3 className="text-base font-semibold">Punch type</h3>
+            <p className="text-xs text-muted-foreground">Select an action, then confirm.</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
               {(Object.keys(punchLabel) as PunchType[]).map((p) => {
                 const active = punch === p;
                 return (
                   <button
                     key={p}
                     onClick={() => setPunch(p)}
-                    className={`relative rounded-xl border px-3 py-3 text-left text-sm transition-all duration-75 ease-out active:scale-[0.97] ${
+                    className={`relative rounded-xl border px-3 py-2 text-left text-sm transition-all duration-75 ease-out active:scale-[0.97] ${
                       active
                         ? "border-transparent bg-aurora text-primary-foreground shadow-glow -translate-y-0.5"
                         : "border-border bg-secondary/40 text-foreground hover:-translate-y-0.5"
                     }`}
                   >
                     <div className="text-[10px] uppercase tracking-widest opacity-80">{p.replace("_", " ")}</div>
-                    <div className="mt-1 font-medium">{punchLabel[p]}</div>
+                    <div className="font-medium">{punchLabel[p]}</div>
                   </button>
                 );
               })}
@@ -133,12 +133,12 @@ function AttendancePage() {
             <button
               disabled={phase !== "match"}
               onClick={() => setConfirmed(true)}
-              className="mt-5 w-full rounded-xl bg-foreground px-4 py-3 text-sm font-semibold text-background transition-all duration-75 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0"
+              className="mt-3 w-full rounded-xl bg-foreground px-4 py-2.5 text-sm font-semibold text-background transition-all duration-75 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0"
             >
               {confirmed ? "✓ Recorded" : "Confirm attendance"}
             </button>
 
-            <div className="mt-6 flex items-center gap-2 rounded-xl glass p-3 text-xs text-muted-foreground">
+            <div className="mt-auto flex items-center gap-2 rounded-xl glass p-2.5 text-[11px] text-muted-foreground">
               <ShieldCheck className="h-4 w-4 text-success" />
               Face data is processed locally — never stored.
             </div>

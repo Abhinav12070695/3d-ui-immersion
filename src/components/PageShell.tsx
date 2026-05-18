@@ -3,13 +3,12 @@ import { AppNav } from "./AppNav";
 
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative min-h-screen">
+    <div className="relative flex h-screen flex-col overflow-hidden">
       <Orbs />
       <AppNav />
-      <main className="mx-auto max-w-6xl px-4 py-10">{children}</main>
-      <footer className="mx-auto max-w-6xl px-4 pb-10 text-center text-xs text-muted-foreground">
-        Smart Attendance Pro · crafted with depth
-      </footer>
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col overflow-hidden px-4 py-4 min-h-0">
+        {children}
+      </main>
     </div>
   );
 }
