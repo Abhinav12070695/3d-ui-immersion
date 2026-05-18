@@ -106,11 +106,11 @@ function AttendancePage() {
         </Tilt>
 
         {/* Punch panel */}
-        <Tilt className="group">
-          <div className="card-3d p-6">
-            <h3 className="text-lg font-semibold">Punch type</h3>
-            <p className="text-sm text-muted-foreground">Select the action, then confirm.</p>
-            <div className="mt-4 grid grid-cols-2 gap-2.5">
+        <Tilt className="group h-full">
+          <div className="card-3d flex h-full flex-col p-5">
+            <h3 className="text-base font-semibold">Punch type</h3>
+            <p className="text-xs text-muted-foreground">Select an action, then confirm.</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
               {(Object.keys(punchLabel) as PunchType[]).map((p) => {
                 const active = punch === p;
                 return (
