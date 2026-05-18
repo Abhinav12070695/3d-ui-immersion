@@ -29,12 +29,12 @@ function AttendancePage() {
 
   return (
     <PageShell>
-      <header className="mb-8">
-        <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Capture</div>
-        <h1 className="mt-1 text-4xl font-semibold tracking-tight">Mark <span className="text-gradient">attendance</span></h1>
+      <header className="mb-3">
+        <div className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Capture</div>
+        <h1 className="mt-0.5 text-2xl font-semibold tracking-tight">Mark <span className="text-gradient">attendance</span></h1>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+      <div className="grid flex-1 gap-4 lg:grid-cols-[1.2fr_1fr] min-h-0">
         {/* Camera card */}
         <Tilt className="group" max={6}>
           <div className="card-3d relative overflow-hidden p-6">
